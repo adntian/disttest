@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>套利与对刷控制台</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-login="YOUR_TG_BOT_USERNAME" data-size="large" data-userpic="false" data-onauth="onTelegramAuth(user)" data-request-access="write"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>套利与对刷控制台</h1>
+    <div id="auth">
+      <p>使用 Telegram 登录以继续</p>
+    </div>
+
+    <div id="app" class="hidden">
+      <div class="card">
+        <h2>引擎</h2>
+        <button id="btn-start">启动引擎</button>
+        <button id="btn-stop">停止引擎</button>
+        <span id="status"></span>
+      </div>
+
+      <div class="card">
+        <h2>行情订阅</h2>
+        <button id="btn-sub">订阅默认 BTCUSDT</button>
+        <div id="connectors"></div>
+      </div>
+
+      <div class="card">
+        <h2>实时事件</h2>
+        <pre id="events"></pre>
+      </div>
+
+      <div class="card">
+        <h2>连接器指标</h2>
+        <pre id="metrics"></pre>
+      </div>
+
+      <div class="card">
+        <h2>策略</h2>
+        <button id="btn-load-strategies">刷新策略</button>
+        <div id="strategies"></div>
+      </div>
+
+      <div class="card">
+        <h2>交易记录</h2>
+        <button id="btn-load-trades">刷新记录</button>
+        <pre id="trades"></pre>
+      </div>
+
+      <div class="card">
+        <h2>交易所账户（敏感字段不会展示）</h2>
+        <div class="form">
+          <input id="acc-exchange" placeholder="exchange (binance/backpack/okx/bybit)" />
+          <select id="acc-type">
+            <option value="spot">spot</option>
+            <option value="perp">perp</option>
+          </select>
+          <input id="acc-label" placeholder="label" />
+          <input id="acc-key" placeholder="apiKey (不会保存到前端)" />
+          <input id="acc-secret" placeholder="apiSecret (不会保存到前端)" />
+          <input id="acc-pass" placeholder="passphrase (可选)" />
+          <button id="btn-create-acc">创建/保存</button>
+        </div>
+        <button id="btn-load-accounts">刷新账户列表</button>
+        <pre id="accounts"></pre>
+      </div>
+    </div>
+  </div>
+  <script src="/app.js"></script>
+  <script src="/strategies.js"></script>
+  <script src="/accounts.js"></script>
+</body>
+</html>
