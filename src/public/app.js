@@ -11,6 +11,8 @@ function onTelegramAuth(user) {
       loadConnectors();
       startSSE();
       pollMetrics();
+      loadStrategies();
+      loadTrades();
     } else {
       alert('登录失败');
     }
@@ -58,9 +60,17 @@ async function pollMetrics() {
   setTimeout(pollMetrics, 3000);
 }
 
+async function loadTrades() {
+  const r = await fetch('/api/trades', { credentials: 'include' });
+  const d = await r.json();
+  document.getElementById('trades').innerText = JSON.stringify(d.trades, null, 2);
+}
+
 // buttons
 window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-start').addEventListener('click', startEngine);
   document.getElementById('btn-stop').addEventListener('click', stopEngine);
   document.getElementById('btn-sub').addEventListener('click', subscribeDefault);
+  document.getElementById('btn-load-strategies').addEventListener('click', loadStrategies);
+  document.getElementById('btn-load-trades').addEventListener('click', loadTrades);
 });

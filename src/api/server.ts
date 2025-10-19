@@ -14,6 +14,7 @@ import { createEngineRouter } from './routes/engine';
 import { createMarketRouter } from './routes/market';
 import { createExchangesRouter } from './routes/exchanges';
 import { createStrategiesRouter } from './routes/strategies';
+import { createTradesRouter } from './routes/trades';
 import path from 'path';
 
 export interface ServerDeps {
@@ -39,6 +40,7 @@ export async function createServer(deps: ServerDeps) {
   app.use('/api/market', createMarketRouter(deps));
   app.use('/api/exchanges', createExchangesRouter());
   app.use('/api/strategies', createStrategiesRouter(deps));
+  app.use('/api/trades', createTradesRouter());
 
   // 静态页面（Web 控制台）
   const publicDir = path.join(__dirname, '../public');

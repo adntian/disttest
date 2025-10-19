@@ -18,6 +18,7 @@ import { ExecutionEngine } from './core/execution/ExecutionEngine';
 import { RiskManager } from './core/risk/RiskManager';
 import { SystemEvents } from './core/events';
 import { initNotifications } from './notifications';
+import { AutoCalibrator } from './core/strategy/AutoCalibrator';
 
 async function promptMasterKey(): Promise<string> {
   const fromEnv = process.env.MASTER_KEY;
@@ -52,6 +53,10 @@ async function main() {
 
     // 初始化通知订阅
     initNotifications();
+
+    // 自动校正（动态调整策略参数）
+    const calibrator = new AutoCalibrator(marketHub, strategies);
+    calibrator.start();
 
     const port = Number(process.env.PORT || 3000);
     app.listen(port, () => {
