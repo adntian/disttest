@@ -49,9 +49,28 @@
         <button id="btn-load-trades">刷新记录</button>
         <pre id="trades"></pre>
       </div>
+
+      <div class="card">
+        <h2>交易所账户（敏感字段不会展示）</h2>
+        <div class="form">
+          <input id="acc-exchange" placeholder="exchange (binance/backpack/okx/bybit)" />
+          <select id="acc-type">
+            <option value="spot">spot</option>
+            <option value="perp">perp</option>
+          </select>
+          <input id="acc-label" placeholder="label" />
+          <input id="acc-key" placeholder="apiKey (不会保存到前端)" />
+          <input id="acc-secret" placeholder="apiSecret (不会保存到前端)" />
+          <input id="acc-pass" placeholder="passphrase (可选)" />
+          <button id="btn-create-acc">创建/保存</button>
+        </div>
+        <button id="btn-load-accounts">刷新账户列表</button>
+        <pre id="accounts"></pre>
+      </div>
     </div>
   </div>
   <script src="/app.js"></script>
   <script src="/strategies.js"></script>
+  <script src="/accounts.js"></script>
 </body>
 </html>

@@ -4,6 +4,7 @@ import { logger } from '../../logging/logger';
 import { BinanceSpotConnector } from '../exchange/BinanceSpotConnector';
 import { BackpackSpotConnector } from '../exchange/BackpackSpotConnector';
 import { OKXPerpConnector } from '../exchange/OKXPerpConnector';
+import { BybitSpotConnector } from '../exchange/BybitSpotConnector';
 
 export interface MarketHubMetrics {
   lastMessageAt: number;
@@ -21,6 +22,7 @@ export class MarketDataHub extends EventEmitter {
     // 默认注册部分适配器
     this.register(new BinanceSpotConnector());
     this.register(new BackpackSpotConnector());
+    this.register(new BybitSpotConnector());
     this.register(new OKXPerpConnector());
   }
 

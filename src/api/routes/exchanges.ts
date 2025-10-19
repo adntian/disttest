@@ -36,5 +36,22 @@ export function createExchangesRouter() {
     res.json({ id: saved._id, exchange: saved.exchange, type: saved.type, label: saved.label, enabled: saved.enabled });
   });
 
+  r.patch('/accounts/:id', async (req, res) => {
+    const { id } = req.params;
+    const { enabled, label } = req.body || {};
+    const doc = await ExchangeAccount.findById(id);
+    if (!doc) return res.status(404).json({ error: 'not_found' });
+    if (typeof enabled === 'boolean') doc.enabled = enabled;
+    if (typeof label === 'string') doc.label = label;
+    await doc.save();
+    res.json({ ok: true });
+  });
+
+  r.delete('/accounts/:id', async (req, res) => {
+    const { id } = req.params;
+    await ExchangeAccount.findByIdAndDelete(id);
+    res.json({ ok: true });
+  });
+
   return r;
 }

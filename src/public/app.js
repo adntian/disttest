@@ -45,12 +45,14 @@ async function subscribeDefault() {
 
 function startSSE() {
   const es = new EventSource('/api/market/events');
-  es.addEventListener('opportunity', (e) => {
+  function append(type, data) {
     const now = new Date().toLocaleTimeString();
-    const line = now + ' ' + e.data + '\n';
+    const line = `[${type}] ${now} ${data}\n`;
     const el = document.getElementById('events');
     el.textContent = line + el.textContent;
-  });
+  }
+  es.addEventListener('opportunity', (e) => append('opp', e.data));
+  es.addEventListener('exec', (e) => append('exec', e.data));
 }
 
 async function pollMetrics() {
@@ -73,4 +75,6 @@ window.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-sub').addEventListener('click', subscribeDefault);
   document.getElementById('btn-load-strategies').addEventListener('click', loadStrategies);
   document.getElementById('btn-load-trades').addEventListener('click', loadTrades);
+  document.getElementById('btn-load-accounts').addEventListener('click', loadAccounts);
+  document.getElementById('btn-create-acc').addEventListener('click', createAccount);
 });
